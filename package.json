@@ -8,10 +8,13 @@
   "author": "nrpx",
   "main": "src/main.ts",
   "scripts": {
-    "all": "npm run format && npm run build && npm run package",
+    "all": "npm run format:fix && npm run build && npm run package",
     "build": "tsc",
-    "format": "prettier --write **/*.ts",
-    "package": "ncc build --license licenses.txt"
+    "lint": "tsc --noEmit",
+    "format": "prettier --check \"**/*.ts\"",
+    "format:fix": "prettier --write \"**/*.ts\"",
+    "package": "ncc build --license licenses.txt",
+    "test": "npm run package && git status --porcelain -- dist && test -z \"$(git status --porcelain -- dist)\""
   },
   "dependencies": {
     "@actions/core": "^1.8.0",
